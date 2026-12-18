@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — Ashes of the Four Courts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="table">
+  <div id="felt-glow"></div>
+
+  <header id="top-bar">
+    <div class="fighter" id="warden-panel">
+      <div class="portrait warden-portrait" aria-hidden="true">♛</div>
+      <div class="fighter-meta">
+        <div class="fighter-name">THE CINDER WARDEN</div>
+        <div class="life-track"><div class="life-fill warden-fill" id="warden-life-fill"></div></div>
+        <div class="fighter-sub"><span id="warden-life">20</span> LIFE · <span id="warden-score">0</span> LANES WON</div>
+      </div>
+    </div>
+    <div id="round-banner">
+      <div id="game-title-small">EMBERFALL DUEL</div>
+      <div id="round-label">ROUND 1 OF 8</div>
+      <div id="phase-label">The Warden strikes first — face-up. Answer her.</div>
+    </div>
+    <div class="fighter" id="player-panel">
+      <div class="fighter-meta right">
+        <div class="fighter-name">YOU · ASHBOUND DUELLIST</div>
+        <div class="life-track"><div class="life-fill player-fill" id="player-life-fill"></div></div>
+        <div class="fighter-sub"><span id="player-life">20</span> LIFE · <span id="player-score">0</span> LANES WON</div>
+      </div>
+      <div class="portrait player-portrait" aria-hidden="true">✦</div>
+    </div>
+  </header>
+
+  <section id="warden-hand-row" aria-label="Opponent hand">
+    <div class="row-label">WARDEN'S HAND<br><span>face-up — read her</span></div>
+    <div id="warden-hand" class="hand-row small-hand"></div>
+    <div class="deck-pile" id="warden-deck"><div class="deck-back">♛</div><span id="warden-deck-count">18</span></div>
+  </section>
+
+  <main id="lanes" aria-label="Three duelling lanes"></main>
+
+  <section id="player-zone">
+    <div id="controls">
+      <div id="energy-orbs" aria-label="Energy"></div>
+      <div id="hint">Click a card, then a court (click a court again to take a card back) — or keys 1–5, then Q / W / E</div>
+      <button id="commit-button" type="button">⚔ COMMIT · ENTER</button>
+      <button id="sound-button" type="button" title="Toggle sound">♪</button>
+    </div>
+    <div id="player-hand" class="hand-row" aria-label="Your hand"></div>
+  </section>
+
+  <div id="toast" role="status"></div>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card">
+      <div id="overlay-kicker">ASHES OF THE FOUR COURTS</div>
+      <h1 id="overlay-title">EMBERFALL<br>DUEL</h1>
+      <div id="overlay-suits" aria-hidden="true">
+        <span class="suit-chip ember">▲ EMBER</span>
+        <span class="suit-arrow">burns</span>
+        <span class="suit-chip thorn">✿ THORN</span>
+        <span class="suit-arrow">drinks</span>
+        <span class="suit-chip tide">≈ TIDE</span>
+        <span class="suit-arrow">douses</span>
+        <span class="suit-chip ember">▲ EMBER</span>
+        <span class="suit-chip moon">☾ MOON +1 vs all</span>
+      </div>
+      <p id="overlay-text"></p>
+      <div id="overlay-rules"></div>
+      <button id="overlay-button" type="button">BEGIN THE DUEL</button>
+      <div id="overlay-keys">Mouse: click card → click lane &nbsp;·&nbsp; Keys: 1–5 select · Q W E lane · Enter commit · R restart</div>
+    </div>
+  </div>
+</div>
+
+<script src="src/cards.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
